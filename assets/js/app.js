@@ -6,8 +6,8 @@ function safeURL(value){try{const url=new URL(String(value||""));return url.prot
 async function requestJSON(url,options={}){
  const response=await fetch(url,{...options,cache:"no-store",signal:AbortSignal.timeout(15000),headers:{Accept:"application/json",...options.headers}});
  let data;try{data=await response.json()}catch{throw new Error("The shortcut registry did not return valid JSON.")}
- if(!response.ok||data?.success===false)throw new Error(data?.message||`Shortcut registry returned HTTP ${response.status}.`);
- return data;
+ if(!response.ok||data?.api?.status==="error"||data?.success===false)throw new Error(data?.api?.error||data?.error||data?.message||`Shortcut registry returned HTTP ${response.status}.`);
+ return data?.api&&Object.hasOwn(data,"output")?data.output:data;
 }
 async function getItems(){
  const data=await requestJSON(`${API_URL}/all`);
