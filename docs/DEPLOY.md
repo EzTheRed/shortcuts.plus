@@ -24,8 +24,8 @@ GitHub Pages does not read `_redirects`. The old `/library.html` file still send
 - `shortcuts.json`
 - `DEPLOY-README.txt`
 
-The website loads every active shortcut from `GET https://s.shortcuts.plus/all`.
-Shortcut detail pages use `POST https://s.shortcuts.plus/details` with
+The website loads every active shortcut from `GET https://api.shortcuts.plus/v1/shortcuts`.
+Shortcut detail pages use `POST https://api.shortcuts.plus/v1/registry/details` with
 `{"details":"all","shortcut":"<identifier>"}` and display the current version.
 Maintain new shortcut metadata in the registry database. See
 [`registry/README.md`](../registry/README.md) for the API and deployment contract.

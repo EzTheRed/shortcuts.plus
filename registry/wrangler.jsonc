@@ -4,7 +4,7 @@
   "account_id": "0e819bfcac28eb577c6ef2a65aca6efc",
   "main": "worker.mjs",
   "compatibility_date": "2026-11-10",
-  "routes": [{ "pattern": "s.shortcuts.plus/*", "zone_name": "shortcuts.plus" }],
+  "workers_dev": false,
   "d1_databases": [{
     "binding": "DB",
     "database_name": "shortcuts-registry",

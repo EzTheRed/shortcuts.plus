@@ -7,10 +7,10 @@ active registry entry makes it available in the website library without editing
 
 | Request | Response |
 | --- | --- |
-| `GET https://s.shortcuts.plus/all` | `{ "success": true, "shortcuts": [...] }`, every active shortcut sorted by identifier |
-| `POST https://s.shortcuts.plus/details` | Details selected by the JSON body below |
-| `POST https://s.shortcuts.plus/detail` | Alias of `/details` |
-| `POST https://s.shortcuts.plus/` | Existing lookup, defaults to all details |
+| `GET https://api.shortcuts.plus/v1/shortcuts` | `{ "success": true, "shortcuts": [...] }`, every active shortcut sorted by identifier |
+| `POST https://api.shortcuts.plus/v1/registry/details` | Details selected by the JSON body below |
+| `POST https://api.shortcuts.plus/v1/registry/details` | Alias of `/details` |
+| `POST https://api.shortcuts.plus/v1/registry/details` | Existing lookup, defaults to all details |
 
 ```json
 { "details": "version", "shortcut": "webportal-plus" }
@@ -37,3 +37,7 @@ D1 binding and exercise the actual browser client against the registry handler.
 Deploy `worker.mjs` to the existing `shortcuts-registry` Worker, preserving its
 `DB` binding, compatibility settings, observability, and zone route. Deploy the
 registry before the website assets.
+
+## Production routing
+
+The deployed registry facade is `shortcuts-registry-api`; its `REGISTRY` service binding points to `shortcuts-info`. The repository `worker.mjs` is a separate implementation and must not overwrite the production registry without reconciling its response contracts and database schema. Public catalog requests use `GET /v1/shortcuts`; single-item requests use `GET /v1/shortcuts/{id}`. The facade's `/v1/registry/details` compatibility operation remains available for version selectors.

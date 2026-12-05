@@ -16,7 +16,7 @@ Canonical site structure:
 The main page loads:
   /assets/css/styles.css
   /assets/js/app.js
-  https://s.shortcuts.plus/all
+  https://api.shortcuts.plus/v1/shortcuts
   /assets/icons/favicon.svg
 
 Do not keep duplicate runtime files at the repository root.
@@ -27,8 +27,8 @@ Delete these stale files:
   /favicon.svg
 
 Shortcut metadata is served by the registry API:
-  GET https://s.shortcuts.plus/all
-  POST https://s.shortcuts.plus/details
+  GET https://api.shortcuts.plus/v1/shortcuts
+  POST https://api.shortcuts.plus/v1/registry/details
 
 Deploy registry/worker.mjs to the existing shortcuts-registry Worker before
 releasing the website. See registry/README.md.

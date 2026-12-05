@@ -80,7 +80,12 @@ function client(records = rows) {
   const context = vm.createContext({ window: {}, document: {}, URL, AbortSignal, console, fetch: async (url, options) => {
     calls.push({ url, options });
     if (url === "https://shortcuts.plus/data/shortcuts.json") return Response.json([{ id: "webportal-plus", title: "Legacy" }]);
-    return worker.fetch(new Request(url, options), environment(records));
+    const parsed = new URL(url);
+    assert.equal(parsed.origin, "https://api.shortcuts.plus");
+    if (parsed.pathname === "/v1/shortcuts") return worker.fetch(new Request("https://registry.internal/all", options), environment(records));
+    if (parsed.pathname.startsWith("/v1/shortcuts/")) return lookup("/details", {details:"all", shortcut:decodeURIComponent(parsed.pathname.slice("/v1/shortcuts/".length))}, environment(records));
+    if (parsed.pathname === "/v1/registry/details") return worker.fetch(new Request("https://registry.internal/details", options), environment(records));
+    throw new Error("Unexpected endpoint " + url);
   } });
   vm.runInContext(readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8"), context);
   return { app: context.window.ShortcutsApp, calls };
@@ -93,7 +98,7 @@ test("browser library uses one API request and includes registry-only shortcuts"
   assert.equal(items[0].title, "New Shortcut");
   assert.equal(items[1].link, rows[0].download);
   assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, "https://s.shortcuts.plus/all");
+  assert.equal(calls[0].url, "https://api.shortcuts.plus/v1/shortcuts");
   assert.equal(app.fullURL(items[1]), "https://shortcuts.plus/full.html?shortcut=webportal-plus");
 });
 
@@ -102,8 +107,8 @@ test("browser details and update checks use the selected detail API; old URLs ke
   const item = await app.getItem("webportal-plus");
   assert.equal(item.title, "WebPortal+");
   assert.equal(await app.getVersion("webportal-plus"), "1.1");
-  assert.equal(calls[0].url, "https://s.shortcuts.plus/details");
-  assert.equal(JSON.parse(calls[0].options.body).details, "all");
+  assert.equal(calls[0].url, "https://api.shortcuts.plus/v1/shortcuts/webportal-plus");
+  assert.equal(calls[1].url, "https://api.shortcuts.plus/v1/registry/details");
   assert.equal(JSON.parse(calls[1].options.body).details, "version");
   assert.equal((await app.getLegacyItem(0)).id, "webportal-plus");
   await assert.rejects(app.getItem("missing"), /No active shortcut/);
