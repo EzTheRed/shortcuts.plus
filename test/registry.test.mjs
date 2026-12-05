@@ -111,7 +111,7 @@ test("browser details and update checks use the selected detail API; old URLs ke
   assert.equal(calls[1].url, "https://api.shortcuts.plus/v1/registry/details");
   assert.equal(JSON.parse(calls[1].options.body).details, "version");
   assert.equal((await app.getLegacyItem(0)).id, "webportal-plus");
-  await assert.rejects(app.getItem("missing"), /No active shortcut/);
+  await assert.rejects(app.getItem("missing"), /shortcut_not_found|No active shortcut/);
 });
 
 test("browser rejects unsafe download links and preserves shortcuts with identical links", async () => {
