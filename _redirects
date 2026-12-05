@@ -1,7 +1,9 @@
-/library / 301
-/library.html / 301
+/library /library/ 301
+/library.html /library/ 301
 /app.js /assets/js/app.js 301
 /styles.css /assets/css/styles.css 301
 /favicon.svg /assets/icons/favicon.svg 301
 /shortcuts.json /data/shortcuts.json 301
 /full /full.html 200
+
+/shortcut/* /shortcut/index.html 200

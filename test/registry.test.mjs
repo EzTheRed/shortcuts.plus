@@ -25,13 +25,13 @@ function environment(records = rows) {
   } } };
 }
 
-const lookup = (path, body, env = environment()) => worker.fetch(new Request(`https://s.shortcuts.plus${path}`, {
+const lookup = (path, body, env = environment()) => worker.fetch(new Request(`https://registry.internal${path}`, {
   method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
 }), env);
 
 test("catalog returns every active entry and supports GET and POST", async () => {
   for (const method of ["GET", "POST"]) {
-    const response = await worker.fetch(new Request("https://s.shortcuts.plus/all", { method }), environment());
+    const response = await worker.fetch(new Request("https://registry.internal/all", { method }), environment());
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("Access-Control-Allow-Origin"), "*");
     const data = await response.json();
@@ -39,7 +39,7 @@ test("catalog returns every active entry and supports GET and POST", async () =>
     assert.deepEqual(data.shortcuts.map(item => item.shortcut), ["new-shortcut", "webportal-plus"]);
     assert.ok(data.shortcuts.every(item => !("metadata_json" in item) && !("active" in item)));
   }
-  const empty = await worker.fetch(new Request("https://s.shortcuts.plus/all"), environment([]));
+  const empty = await worker.fetch(new Request("https://registry.internal/all"), environment([]));
   assert.deepEqual(await empty.json(), { success: true, shortcuts: [] });
 });
 
@@ -67,11 +67,11 @@ test("invalid requests, unknown and inactive shortcuts return useful errors", as
   assert.equal((await lookup("/details", { shortcut: "webportal-plus", details: "private" })).status, 400);
   assert.equal((await lookup("/details", { shortcut: "x".repeat(121) })).status, 400);
   assert.equal((await lookup("/details", { shortcut: "x".repeat(4096) })).status, 413);
-  const broken = await worker.fetch(new Request("https://s.shortcuts.plus/details", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{" }), environment());
+  const broken = await worker.fetch(new Request("https://registry.internal/details", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{" }), environment());
   assert.equal(broken.status, 400);
-  const type = await worker.fetch(new Request("https://s.shortcuts.plus/details", { method: "POST", body: "{}" }), environment());
+  const type = await worker.fetch(new Request("https://registry.internal/details", { method: "POST", body: "{}" }), environment());
   assert.equal(type.status, 415);
-  const preflight = await worker.fetch(new Request("https://s.shortcuts.plus/details", { method: "OPTIONS" }), environment());
+  const preflight = await worker.fetch(new Request("https://registry.internal/details", { method: "OPTIONS" }), environment());
   assert.equal(preflight.status, 204);
 });
 
@@ -99,7 +99,7 @@ test("browser library uses one API request and includes registry-only shortcuts"
   assert.equal(items[1].link, rows[0].download);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].url, "https://api.shortcuts.plus/v1/shortcuts");
-  assert.equal(app.fullURL(items[1]), "https://shortcuts.plus/full.html?shortcut=webportal-plus");
+  assert.equal(app.fullURL(items[1]), "https://shortcuts.plus/shortcut/webportal-plus");
 });
 
 test("browser details and update checks use the selected detail API; old URLs keep their identity", async () => {
