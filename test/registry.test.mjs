@@ -77,7 +77,7 @@ test("invalid requests, unknown and inactive shortcuts return useful errors", as
 
 function client(records = rows) {
   const calls = [];
-  const context = vm.createContext({ window: {}, document: {}, URL, AbortSignal, console, fetch: async (url, options) => {
+  const context = vm.createContext({ window: { addEventListener() {}, scrollY: 0 }, document: { documentElement: { classList: { toggle() {} } } }, URL, AbortSignal, console, fetch: async (url, options) => {
     calls.push({ url, options });
     if (url === "https://shortcuts.plus/data/shortcuts.json") return Response.json([{ id: "webportal-plus", title: "Legacy" }]);
     const parsed = new URL(url);
