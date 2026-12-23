@@ -673,3 +673,34 @@ html.header-scrolled .nav{
 @media(prefers-reduced-motion:reduce){
  .nav-shell{transition:none!important}
 }
+
+/* Usability pass: preserve the editorial design and existing page structure. */
+body[data-page="home"] .simple-heading{padding:clamp(36px,6vw,68px) 0 24px}
+body[data-page="home"] .simple-heading h1{font-size:clamp(36px,6vw,64px);margin:12px auto 16px}
+body[data-page="home"] .simple-search{margin:12px 0 0}
+body[data-page="home"] .simple-library{margin-top:32px}
+.simple-list-heading{gap:12px;flex-wrap:wrap;padding-bottom:12px}
+.simple-filter{padding:12px 0 18px;flex-wrap:wrap}
+.simple-card-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.simple-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;min-height:0;padding:24px}
+.simple-card-copy{min-width:0;flex:1}
+.simple-card h3,.card h3{font-size:23px;overflow-wrap:anywhere}
+.simple-card p,.card p{overflow-wrap:anywhere}
+.simple-card-actions,.btns{flex-wrap:wrap;gap:12px;margin-top:16px}
+.simple-card-actions a,.simple-card-actions button,.btns .btn{min-height:44px}
+.library-page{padding-top:40px}
+.library-help{margin-bottom:20px;font-size:clamp(24px,4vw,34px)}
+.library-page .library-search{margin-top:0}
+.library-page .grid .card{padding:24px;min-height:0}
+.card .shortcut-meta{flex:0;margin-bottom:8px}
+.nav-link.active{background:var(--surface);font-weight:650}
+:where(a,button,input,select):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.search:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.simple-count{white-space:nowrap}
+@media(max-width:640px){
+ .simple-card-list{grid-template-columns:1fr}
+ .simple-card,.library-page .grid .card{padding:20px}
+ .simple-filter .section-picker-menu{right:auto;left:0;max-width:calc(100vw - 40px)}
+ .nav-links.open{max-height:70vh;overflow:auto}
+ .nav-link,.nav .icon-btn{min-height:44px}
+}
