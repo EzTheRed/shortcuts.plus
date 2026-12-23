@@ -1,0 +1,13 @@
+[hidden]{display:none!important}
+.account-main{min-height:70vh;display:grid;place-items:start center;padding:clamp(36px,8vw,90px) 0}
+.account-panel{width:min(100%,440px);padding:clamp(24px,5vw,40px);border:1px solid var(--border-light);border-radius:24px;background:var(--surface)}
+.account-panel h1{font-size:clamp(32px,6vw,44px);letter-spacing:-.05em;margin:10px 0}
+.account-panel p{color:var(--muted);line-height:1.55}
+.account-panel form,.account-panel #signed-in{display:grid;gap:14px;margin-top:24px}
+.account-panel label{font-weight:600;font-size:14px}
+.account-panel input{width:100%;box-sizing:border-box;min-height:50px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
+.account-panel .button{width:100%;min-height:46px;justify-content:center;text-align:center}
+.account-link{display:block;color:var(--blue);font:inherit;border:0;background:none;padding:10px 0;cursor:pointer;text-align:left;text-decoration:none}
+.account-panel button:disabled{opacity:.55;cursor:wait}
+#account-message:empty{display:none}
+#account-message{overflow-wrap:anywhere}
