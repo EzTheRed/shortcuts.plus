@@ -10,9 +10,9 @@ function nav(s){document.querySelectorAll("[data-account-link]").forEach(el=>el.
 function show(o){
  current=o.stage;nav(current);if(!page)return;
  const title=$("#account-title"),desc=$("#account-description");
- for(const [id,stage] of [["email-form","email"],["code-form","code"],["resume","verified"],["signed-in","signed_in"]])$("#"+id).hidden=current!==stage;
+ for(const [id,stage] of [["email-form","email"],["code-form","code"],["verified-actions","verified"],["signed-in","signed_in"]])$("#"+id).hidden=current!==stage;
  title.textContent=current==="signed_in"?"You're signed in.":current==="code"?"Check your email.":current==="verified"?"Email verified.":"Welcome to Shortcuts+.";
- desc.textContent=current==="signed_in"?(o.email?"Signed in as "+o.email:"Your account is ready.") :current==="code"?"Enter the six-digit code we sent to your email.":current==="verified"?"Continue to finish signing in.":"Enter your email to sign in or create an account.";
+ desc.textContent=current==="signed_in"?(o.email?"Signed in as "+o.email:(o.type==="account_creation"?"Your new account is ready.":"Your account is ready.")) :current==="code"?"Enter the six-digit code we sent to your email.":current==="verified"?"Continue to finish signing in.":"Enter your email to sign in or create an account.";
 }
 async function lock(fn){return navigator.locks?.request?navigator.locks.request("shortcuts-plus-auth",fn):fn()}
 async function run(fn){if(busy)return;busy=true;const message=$("#account-message");if(message)message.textContent="";if(page){$("#retry").hidden=true;document.querySelectorAll(".account-panel button").forEach(b=>b.disabled=true)}
@@ -24,6 +24,7 @@ if(page){
  $("#email-form").addEventListener("submit",e=>{e.preventDefault();run(async()=>{show(await call("start",{email:$("#email").value}));$("#code").focus()})});
  $("#code-form").addEventListener("submit",e=>{e.preventDefault();run(async()=>{show(await call("verify",{code:$("#code").value}));$("#code").value="";await complete()})});
  $("#resume").addEventListener("click",()=>run(complete));
+ $("#cancel-verified").addEventListener("click",()=>run(async()=>{show(await call("cancel"));$("#email").focus()}));
  $("#restart").addEventListener("click",()=>run(async()=>{show(await call("cancel"));$("#email").focus()}));
  $("#logout").addEventListener("click",()=>run(async()=>{show(await call("logout"));$("#email").value=""}));
  $("#retry").addEventListener("click",()=>run(restore));
