@@ -55,5 +55,5 @@ export async function onRequest({request,params}){
   return json({stage:"email"},200,clear("v","t","a","r"));
  }
  return json({error:"Not found"},404);
- }catch(e){if(action==="state"&&[401,403].includes(e.status))return json({stage:"email"},200,clear("a","r"));return json({error:e.status?e.message:"Authentication service unavailable."},e.status||502)}
+ }catch(e){if(action==="complete"&&[401,403].includes(e.status))return json({error:"Verification expired or already used. Start over to request a new code."},e.status,clear("t","v"));if(action==="state"&&[401,403].includes(e.status))return json({stage:"email"},200,clear("a","r"));return json({error:e.status?e.message:"Authentication service unavailable."},e.status||502)}
 }
